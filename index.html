@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appie - Premium SaaS Landing & Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      color: #334155;
+      background-color: #f8fafc;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    ul {
+      list-style: none;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* -------------------------------------- */
+    /* 1. LOGIN SCREEN STYLES                */
+    /* -------------------------------------- */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+      padding: 20px;
+    }
+    .login-card {
+      background: #ffffff;
+      padding: 40px 32px;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .login-card .logo {
+      color: #2563eb;
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .login-card h2 {
+      font-size: 24px;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .login-card p {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+    .input-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    .input-group input:focus,
+    .input-group textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    }
+    .btn-login-submit {
+      width: 100%;
+      padding: 14px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.1s ease;
+    }
+    .btn-login-submit:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+    .login-footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    /* -------------------------------------- */
+    /* 2. MAIN WEBSITE STYLES                 */
+    /* -------------------------------------- */
+    #main-website {
+      display: none;
+    }
+
+    /* Header & Navbar */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo {
+      color: #fff;
+      font-weight: 700;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+    .btn-logout {
+      background: #ef4444;
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .btn-logout:hover {
+      background: #dc2626;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      padding: 80px 0 120px 0;
+      color: #fff;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 50px;
+    }
+    .hero-content p.subtitle {
+      opacity: 0.9;
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .hero-content h1 {
+      font-size: 48px;
+      line-height: 1.25;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+    .hero-email-box {
+      display: flex;
+      background: #fff;
+      padding: 6px;
+      border-radius: 10px;
+      max-width: 450px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    .hero-email-box input {
+      border: none;
+      outline: none;
+      padding: 12px 16px;
+      flex: 1;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .hero-email-box button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .hero-email-box button:hover {
+      background: #1d4ed8;
+    }
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .avatar-group {
+      display: flex;
+    }
+    .avatar-group img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #2563eb;
+      margin-left: -10px;
+    }
+    .avatar-group img:first-child {
+      margin-left: 0;
+    }
+    .hero-image img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Sections General */
+    section {
+      padding: 90px 0;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .section-title h2 {
+      font-size: 34px;
+      color: #0f172a;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .section-title p {
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+    .feature-card {
+      background: #ffffff;
+      padding: 35px 24px;
+      border-radius: 16px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .feature-card i {
+      font-size: 36px;
+      color: #2563eb;
+      margin-bottom: 20px;
+    }
+    .feature-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+    .feature-card p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* About Section */
+    #about {
+      background: #ffffff;
+    }
+    .content-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+    .content-block img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .content-text h2 {
+      font-size: 32px;
+      color: #0f172a;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .content-text p {
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+    .sub-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .sub-feature h4 {
+      font-size: 16px;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .sub-feature p {
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+
+    /* Team Section Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+    .team-card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .team-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+    .team-info {
+      padding: 20px;
+    }
+    .team-info h4 {
+      font-size: 18px;
+      color: #0f172a;
+    }
+    .team-info p {
+      color: #64748b;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    /* -------------------------------------- */
+    /* CONTACT SECTION STYLES                 */
+    /* -------------------------------------- */
+    #contact-section {
+      background: #ffffff;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 50px;
+      align-items: start;
+    }
+    .contact-info-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.25);
+    }
+    .contact-info-card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+    .contact-info-card p.desc {
+      opacity: 0.85;
+      font-size: 14px;
+      margin-bottom: 35px;
+      line-height: 1.6;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+    .info-item i {
+      font-size: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+    }
+    .info-item h5 {
+      font-size: 13px;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+    .info-item p {
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .contact-form-card {
+      background: #f8fafc;
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid #e2e8f0;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .btn-contact-submit {
+      background: #2563eb;
+      color: #ffffff;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .btn-contact-submit:hover {
+      background: #1d4ed8;
+    }
+
+    /* Footer Grid */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 70px 0 30px 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+    .footer-grid h4 {
+      color: #ffffff;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+      transition: color 0.3s ease;
+      font-size: 14px;
+    }
+    .footer-col ul li a:hover {
+      color: #ffffff;
+    }
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      padding-top: 25px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 992px) {
+      .features-grid, .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .hero-grid, .content-block {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-content h1 {
+        font-size: 34px;
+      }
+      .hero-email-box {
+        margin: 0 auto 25px auto;
+      }
+      .hero-stats {
+        justify-content: center;
+      }
+      .features-grid, .team-grid, .sub-features, .form-row {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================== -->
+  <!-- 1. LOGIN SCREEN                                -->
+  <!-- ============================================== -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="logo">
+        <i class="fa-solid fa-shapes"></i> Appie.
+      </div>
+      <h2>Welcome Back!</h2>
+      <p>Please login to access your landing page.</p>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="admin@appie.com" required>
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-login-submit">Login Now</button>
+      </form>
+
+      <div class="login-footer">
+        Demo Login: <b>Any Email & Password</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- 2. MAIN LANDING PAGE                           -->
+  <!-- ============================================== -->
+  <div id="main-website">
+    
+    <!-- Navbar Header -->
+    <header id="header">
+      <div class="container">
+        <nav>
+          <div class="logo">
+            <i class="fa-solid fa-shapes"></i> Appie.
+          </div>
+          <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact-section">Contact</a></li>
+          </ul>
+          <div>
+            <button class="btn-logout" id="logoutBtn">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="subtitle">Welcome To Appie</p>
+            <h1>Appie Easy Use For Your Business</h1>
+            <form class="hero-email-box" id="subscribeForm">
+              <input type="email" id="emailInput" placeholder="Enter your email address" required>
+              <button type="submit">Get Started</button>
+            </form>
+            <div class="hero-stats">
+              <div class="avatar-group">
+                <img src="https://i.pravatar.cc/100?img=1" alt="User">
+                <img src="https://i.pravatar.cc/100?img=2" alt="User">
+                <img src="https://i.pravatar.cc/100?img=3" alt="User">
+              </div>
+              <div>
+                <strong>30k+</strong>
+                <p style="font-size: 12px; opacity: 0.8;">Active Feedback Users</p>
+              </div>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="App Dashboard">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Services Section -->
+    <section id="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>Feature Services</h2>
+          <p>Explore the powerful tools built directly into our ecosystem.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>Easy to use</h3>
+            <p>Designed with simplicity in mind for effortless onboarding.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fa-solid fa-code"></i>
+            <h3>App Development</h3>
+            <p>Flexible frameworks tailored for rapid feature execution.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fa-solid fa-cubes"></i>
+            <h3>Fully Functional</h3>
+            <p>Completely integrated architecture with modular elements.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>Secured Protocol</h3>
+            <p>Enterprise-grade security mechanisms to keep data safe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container">
+        <div class="content-block">
+          <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80" alt="App UI">
+          <div class="content-text">
+            <h2>Appie lets you launch your app in minutes.</h2>
+            <p>Get your business digital ecosystem online effortlessly with complete speed and precision.</p>
+            <div class="sub-features">
+              <div class="sub-feature">
+                <h4>Carefully Designed</h4>
+                <p>Clean UI/UX structure built for high conversion.</p>
+              </div>
+              <div class="sub-feature">
+                <h4>Seamless Sync</h4>
+                <p>Real-time client and engine connectivity.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Members Section -->
+    <section id="team" style="background: #f8fafc;">
+      <div class="container">
+        <div class="section-title">
+          <h2>Meet Our Team Members</h2>
+          <p>The professionals driving innovation behind Appie.</p>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Team">
+            <div class="team-info">
+              <h4>Rodney Artichoke</h4>
+              <p>App Developer</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Team">
+            <div class="team-info">
+              <h4>Jason Response</h4>
+              <p>UX Designer</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" alt="Team">
+            <div class="team-info">
+              <h4>Fiona Mangold</h4>
+              <p>Senior Developer</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" alt="Team">
+            <div class="team-info">
+              <h4>Benjamin Godent</h4>
+              <p>CEO Founder</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Get In Touch</h2>
+          <p>Have questions? We'd love to hear from you. Send us a message.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3>Contact Information</h3>
+            <p class="desc">Fill up the form and our team will get back to you within 24 hours.</p>
+            
+            <div class="info-item">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <h5>Email Us</h5>
+                <p>support@appie.com</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <h5>Call Us</h5>
+                <p>+(642) 342 762 44</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <h5>Location</h5>
+                <p>Silicon Valley, CA, USA</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <form id="contactForm">
+              <div class="form-row">
+                <div class="input-group">
+                  <label for="contactName">Full Name</label>
+                  <input type="text" id="contactName" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                  <label for="contactEmail">Email Address</label>
+                  <input type="email" id="contactEmail" placeholder="john@example.com" required>
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="contactSubject">Subject</label>
+                <input type="text" id="contactSubject" placeholder="How can we help?" required>
+              </div>
+              <div class="input-group">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" rows="5" placeholder="Write your message here..." required></textarea>
+              </div>
+              <button type="submit" class="btn-contact-submit">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="logo" style="color: #2563eb; font-size: 24px; font-weight: 700; margin-bottom: 15px;">
+              <i class="fa-solid fa-shapes"></i> Appie.
+            </div>
+            <p style="font-size: 14px; line-height: 1.6;">Appie is the premier SaaS platform designed to scale your operations rapidly and smoothly.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#features">Services</a></li>
+              <li><a href="#">Case Studies</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Community</a></li>
+              <li><a href="#">Resources</a></li>
+              <li><a href="#">FAQs</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Get In Touch</h4>
+            <ul>
+              <li><a href="#contact-section">info@appie.com</a></li>
+              <li><a href="#contact-section">+(642) 342 762 44</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© Copyright 2026 Appie. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ============================================== -->
+  <!-- 3. JAVASCRIPT                                 -->
+  <!-- ============================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const loginScreen = document.getElementById('login-screen');
+      const mainWebsite = document.getElementById('main-website');
+      const loginForm = document.getElementById('loginForm');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const subscribeForm = document.getElementById('subscribeForm');
+      const contactForm = document.getElementById('contactForm');
+
+      // 1. Check Initial State
+      if (localStorage.getItem('isLoggedIn') === 'true') {
+        showMainWebsite();
+      }
+
+      // 2. Login Event
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        if (email && password) {
+          localStorage.setItem('isLoggedIn', 'true');
+          showMainWebsite();
+        }
+      });
+
+      // 3. Logout Event
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('isLoggedIn');
+        showLoginScreen();
+      });
+
+      // 4. Hero Form Event
+      if (subscribeForm) {
+        subscribeForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('Thank you for subscribing!');
+          document.getElementById('emailInput').value = '';
+        });
+      }
+
+      // 5. Contact Form Event
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('Thank you! Your message has been sent successfully.');
+          contactForm.reset();
+        });
+      }
+
+      // Views Switchers
+      function showMainWebsite() {
+        loginScreen.style.display = 'none';
+        mainWebsite.style.display = 'block';
+      }
+
+      function showLoginScreen() {
+        mainWebsite.style.display = 'none';
+        loginScreen.style.display = 'flex';
+      }
+
+      // Smooth Anchor Navigation
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+    });
+  </script>
+
+</body>
+</html>
